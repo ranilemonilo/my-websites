@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kita Tidak Pernah Jadian</title>
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        background-color: #0a0a0a;
+        color: #d4d4d4;
+        line-height: 1.8;
+        overflow-x: hidden;
+      }
+
+      /* Page Sections */
+      .page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        width: 100%;
+        transition: opacity 1s ease, visibility 0s 1s;
+      }
+
+      .page.active {
+        opacity: 1;
+        visibility: visible;
+        position: relative;
+        transition: opacity 1s ease, visibility 0s;
+      }
+
+      .content {
+        max-width: 600px;
+        text-align: center;
+        animation: fadeInUp 1.2s ease;
+      }
+
+      /* Typography */
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        color: #ffffff;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        font-weight: 300;
+        letter-spacing: 1.5px;
+        margin-bottom: 30px;
+        color: #e8e8e8;
+      }
+
+      p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        color: #b8b8b8;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        font-style: italic;
+        color: #999;
+      }
+
+      .signature {
+        font-style: italic;
+        margin-top: 40px;
+        margin-bottom: 15px;
+        color: #888;
+      }
+
+      .footer-text {
+        font-size: 0.95rem;
+        font-style: italic;
+        color: #666;
+        margin-top: 30px;
+      }
+
+      /* Divider */
+      .divider {
+        width: 60px;
+        height: 1px;
+        background-color: #444;
+        margin: 30px auto;
+      }
+
+      /* Button */
+      .nav-btn {
+        padding: 14px 40px;
+        background-color: transparent;
+        border: 1px solid #555;
+        color: #ccc;
+        font-size: 1rem;
+        font-family: "Georgia", serif;
+        letter-spacing: 1px;
+        cursor: pointer;
+        margin-top: 30px;
+        transition: all 0.4s ease;
+      }
+
+      .nav-btn:hover {
+        background-color: #1a1a1a;
+        border-color: #888;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .nav-btn:active {
+        transform: translateY(0);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        p {
+          font-size: 1rem;
+        }
+
+        .content {
+          padding: 0 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Landing Page -->
+    <section id="landing" class="page active">
+      <div class="content">
+        <h1>Kita Tidak Pernah Jadian</h1>
+        <p class="subtitle">Tapi perasaannya nyata.</p>
+        <div class="divider"></div>
+        <button class="nav-btn" onclick="goToPage('opening')">
+          Baca pelan-pelan
+        </button>
+      </div>
+    </section>
+
+    <!-- Opening -->
+    <section id="opening" class="page">
+      <div class="content">
+        <h2>Hai, Jeckson.</h2>
+        <p>
+          Kita tidak pernah punya status.<br />
+          Tapi ada hal yang sempat berarti.
+        </p>
+        <p>
+          Website ini bukan ajakan,<br />
+          hanya cerita yang belum pernah selesai.
+        </p>
+        <button class="nav-btn" onclick="goToPage('tanpa-status')">
+          Lanjut
+        </button>
+      </div>
+    </section>
+
+    <!-- Tanpa Status -->
+    <section id="tanpa-status" class="page">
+      <div class="content">
+        <h2>Tanpa Status</h2>
+        <p>
+          Kita tidak pernah pacaran.<br />
+          Tidak ada janji, tidak ada nama.
+        </p>
+        <p>
+          Tapi kamu hadir hampir setiap hari,<br />
+          dan tanpa sadar aku melibatkan perasaan.
+        </p>
+        <p>
+          Mungkin itu salahku.<br />
+          Mungkin juga karena kamu membiarkannya tumbuh.
+        </p>
+        <button class="nav-btn" onclick="goToPage('rasa-kesal')">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- Rasa Kesal -->
+    <section id="rasa-kesal" class="page">
+      <div class="content">
+        <h2>Rasa Kesal</h2>
+        <p>
+          Aku kesal,<br />
+          bukan karena kamu pergi,<br />
+          tapi karena kamu datang tanpa kejelasan.
+        </p>
+        <p>
+          Aku belajar berharap<br />
+          pada sesuatu yang sejak awal<br />
+          tidak pernah kamu niatkan.
+        </p>
+        <button class="nav-btn" onclick="goToPage('bukan-balikan')">
+          Lanjut
+        </button>
+      </div>
+    </section>
+
+    <!-- Bukan Balikan -->
+    <section id="bukan-balikan" class="page">
+      <div class="content">
+        <h2>Ini Bukan Balikan</h2>
+        <p>
+          Ini bukan ajakan untuk mengulang.<br />
+          Bukan juga kode untuk kembali.
+        </p>
+        <p>
+          Aku hanya ingin jujur,<br />
+          bahwa aku pernah serius<br />
+          pada sesuatu yang tidak pernah resmi.
+        </p>
+        <button class="nav-btn" onclick="goToPage('penutup')">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- Penutup -->
+    <section id="penutup" class="page">
+      <div class="content">
+        <h2>Penutup</h2>
+        <p>Sekarang aku memilih berhenti menunggu.</p>
+        <p>
+          Bukan karena tidak peduli,<br />
+          tapi karena aku ingin pulang<br />
+          ke diriku sendiri.
+        </p>
+        <p class="signature">— Maharani</p>
+        <div class="divider"></div>
+        <p class="footer-text">
+          Beberapa hal tidak butuh status untuk terasa nyata.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      // Fungsi untuk berpindah halaman
+      function goToPage(pageId) {
+        // Hilangkan kelas active dari semua halaman
+        const allPages = document.querySelectorAll(".page");
+        allPages.forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        // Tambahkan kelas active ke halaman yang dituju
+        setTimeout(() => {
+          const targetPage = document.getElementById(pageId);
+          targetPage.classList.add("active");
+
+          // Scroll ke atas dengan smooth
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }, 500);
+      }
+
+      // Optional: Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        const currentPage = document.querySelector(".page.active");
+        const pageIds = [
+          "landing",
+          "opening",
+          "tanpa-status",
+          "rasa-kesal",
+          "bukan-balikan",
+          "penutup",
+        ];
+        const currentIndex = pageIds.indexOf(currentPage.id);
+
+        // Arrow Right atau Enter untuk lanjut
+        if (
+          (e.key === "ArrowRight" || e.key === "Enter") &&
+          currentIndex < pageIds.length - 1
+        ) {
+          const nextPage = pageIds[currentIndex + 1];
+          goToPage(nextPage);
+        }
+
+        // Arrow Left untuk kembali
+        if (e.key === "ArrowLeft" && currentIndex > 0) {
+          const prevPage = pageIds[currentIndex - 1];
+          goToPage(prevPage);
+        }
+      });
+    </script>
+  </body>
+</html>
